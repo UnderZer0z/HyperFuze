@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'HyperFuze',
+  description = 'HyperFuze — powered by Astro, Tailwind CSS, and Decap CMS.',
+} = Astro.props;
+
+const pageTitle = title === 'HyperFuze' ? title : `${title} | HyperFuze`;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>"
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="min-h-screen bg-surface text-zinc-100 antialiased flex flex-col">
+    <header class="border-b border-zinc-800/80 bg-surface/90 backdrop-blur sticky top-0 z-10">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+        <a href="/" class="flex items-center gap-2 hover:opacity-90 transition-opacity">
+          <img
+            src="/image/hyperfuze-logo.svg"
+            alt="HyperFuze"
+            width="160"
+            height="40"
+            class="h-8 w-auto"
+          />
+        </a>
+        <nav class="flex items-center gap-6 text-sm font-medium text-zinc-300">
+          <a href="/" class="hover:text-brand transition-colors">Home</a>
+          <a href="/posts" class="hover:text-brand transition-colors">Posts</a>
+          <a
+            href="/admin/"
+            class="rounded-md border border-zinc-700 px-3 py-1.5 text-xs text-zinc-200 hover:border-brand hover:text-brand transition-colors"
+          >
+            CMS
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-500">
+      <div class="mx-auto max-w-4xl px-6">
+        &copy; {new Date().getFullYear()} HyperFuze. Built with Astro, Tailwind CSS &amp; Decap CMS.
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout>
+  <section class="flex flex-col items-start gap-6 pb-12 border-b border-zinc-800">
+    <img
+      src="/image/hyperfuze-logo.svg"
+      alt="HyperFuze"
+      width="240"
+      height="60"
+      fetchpriority="high"
+      class="h-12 w-auto"
+    />
+    <p class="max-w-2xl text-lg text-zinc-300 leading-relaxed">
+      Welcome to HyperFuze. This starter is powered by Astro, Tailwind CSS, and Decap CMS on
+      Cloudflare Pages.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href="/posts"
+        class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-light transition-colors"
+      >
+        Browse Posts
+      </a>
+      <a
+        href="/admin/"
+        class="rounded-lg border border-zinc-700 bg-surface-elevated px-4 py-2 text-sm font-medium text-zinc-200 hover:border-brand hover:text-brand transition-colors"
+      >
+        Open Decap CMS
+      </a>
+    </div>
+  </section>
+
+  <section class="pt-12">
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-white">Latest Posts</h2>
+      <a href="/posts" class="text-sm text-brand hover:text-brand-light transition-colors">
+        View all &rarr;
+      </a>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="text-zinc-400">No published posts yet. Create one in Decap CMS.</p>
+      ) : (
+        <div class="grid gap-6 sm:grid-cols-2">
+          {posts.slice(0, 4).map((post) => (
+            <a
+              href={`/posts/${post.id}`}
+              class="group flex flex-col justify-between rounded-xl border border-zinc-800 bg-surface-elevated p-5 hover:border-brand/60 transition-colors"
+            >
+              <div>
+                <time
+                  datetime={post.data.pubDate.toISOString()}
+                  class="text-xs text-zinc-400"
+                >
+                  {post.data.pubDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+                <h3 class="mt-2 text-lg font-semibold text-white group-hover:text-brand transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="mt-2 text-sm text-zinc-400 line-clamp-2">{post.data.description}</p>
+              </div>
+              {post.data.tags.length > 0 && (
+                <div class="mt-4 flex flex-wrap gap-2">
+                  {post.data.tags.map((tag) => (
+                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

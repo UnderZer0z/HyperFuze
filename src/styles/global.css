@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-brand: #f48a25;
+  --color-brand-light: #ff9f43;
+  --color-surface: #1b1b1b;
+  --color-surface-elevated: #242424;
+}
