@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const developers = await getCollection('developers', ({ data }) => !data.draft);
+  const games = await getCollection('games', ({ data }) => !data.draft);
+  return developers.map((developer) => ({
+    params: { id: developer.id },
+    props: {
+      developer,
+      games: games.filter((game) => game.data.developer === developer.id),
+    },
+  }));
+}
+
+const { developer, games } = Astro.props;
+const { Content } = await render(developer);
+---
+
+<BaseLayout title={developer.data.name} description={developer.data.bio}>
+  <article class="panel detail-panel">
+    <a class="back-link" href="/developers">← לכל המפתחים</a>
+    {developer.data.logo ? (
+      <img class="developer-avatar" src={developer.data.logo} alt="" />
+    ) : (
+      <span class="developer-avatar" aria-hidden="true">{developer.data.name.slice(0, 1)}</span>
+    )}
+    <h1 class="detail-title">{developer.data.name}</h1>
+    <p class="detail-description">{developer.data.bio}</p>
+    {developer.data.website && (
+      <p><a class="button button-orange" href={developer.data.website} target="_blank" rel="noreferrer">לאתר המפתח</a></p>
+    )}
+    <div class="detail-copy"><Content /></div>
+    <h2>המשחקים של {developer.data.name}</h2>
+    {games.length > 0 ? (
+      <div class="related-games">
+        {games.map((game, index) => (
+          <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
+            {game.data.coverImage ? (
+              <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
+            ) : (
+              <div class="game-cover game-cover-art" aria-hidden="true"><span>{game.data.title.slice(0, 1)}</span></div>
+            )}
+            <div class="game-card-caption"><h3>{game.data.title}</h3></div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-note">עדיין לא קושרו משחקים לפרופיל הזה.</p>
+    )}
+  </article>
+</BaseLayout>

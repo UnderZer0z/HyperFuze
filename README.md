@@ -17,13 +17,17 @@ Static website built with **Astro**, **Tailwind CSS v4**, and **Decap CMS**, con
 │   │   └── hyperfuze-logo.svg  # Brand logo
 │   └── images/uploads/         # Uploaded CMS media
 ├── src/
-│   ├── content.config.ts       # Astro Content Collections schema
+│   ├── content.config.ts       # Astro Content Collections schemas
+│   ├── content/games/          # Game listings managed via Decap CMS
+│   ├── content/developers/     # Developer profiles managed via Decap CMS
 │   ├── content/posts/          # Markdown posts managed via Decap CMS
 │   ├── layouts/BaseLayout.astro
 │   ├── pages/
 │   │   ├── index.astro
+│   │   ├── games/              # Game, genre, and game detail pages
+│   │   ├── developers/         # Developer directory and profiles
 │   │   └── posts/
-│   └── styles/global.css       # Tailwind CSS v4 entry
+│   └── styles/global.css       # Tailwind CSS v4 and site styles
 └── astro.config.mjs
 ```
 
@@ -37,6 +41,15 @@ npm run check      # Astro & TypeScript diagnostics
 npm run build      # Production build to ./dist
 npm run preview    # Preview production build locally
 ```
+
+## Managing Games and Developers
+
+Open `/admin/` to add or edit games and developer profiles. Games can be assigned a
+developer, one or more genres, a release status, a cover image, and an optional website.
+The site creates game detail pages at `/games/<slug>`, genre pages at
+`/games/genres/<genre>`, and developer profiles at `/developers/<slug>`. The initial
+game entries are examples based on the homepage reference and can be edited or removed
+in the CMS. The developer profile template is a draft and is not shown publicly.
 
 ## Deploying to Cloudflare Pages
 

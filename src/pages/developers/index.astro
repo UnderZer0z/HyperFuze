@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const developers = (await getCollection('developers', ({ data }) => !data.draft)).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name)
+);
+---
+
+<BaseLayout title="מפתחים ישראלים" description="הכירו את המפתחים והסטודיואים שמאחורי המשחקים הישראליים.">
+  <header class="listing-header">
+    <h1>מפתחים ישראלים</h1>
+    <p>הכירו את היוצרים שמאחורי משחקי האינדי המקומיים.</p>
+  </header>
+  <section class="listing-developers" aria-label="מפתחים">
+    {developers.map((developer) => (
+      <a class="panel developer-profile-card" href={`/developers/${developer.id}`}>
+        {developer.data.logo ? (
+          <img src={developer.data.logo} alt="" loading="lazy" />
+        ) : (
+          <span class="developer-avatar" aria-hidden="true">{developer.data.name.slice(0, 1)}</span>
+        )}
+        <span><h2>{developer.data.name}</h2><p>{developer.data.bio}</p></span>
+      </a>
+    ))}
+    {developers.length === 0 && (
+      <div class="panel empty-state">
+        <p>עוד לא פורסמו פרופילים של מפתחים.</p>
+        <a class="button button-dark" href="/admin/">הוספת פרופיל מפתח</a>
+      </div>
+    )}
+  </section>
+</BaseLayout>

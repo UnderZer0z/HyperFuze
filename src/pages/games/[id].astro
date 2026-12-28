@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games', ({ data }) => !data.draft);
+  const developers = await getCollection('developers', ({ data }) => !data.draft);
+  return games.map((game) => ({
+    params: { id: game.id },
+    props: {
+      game,
+      developer: developers.find((developer) => developer.id === game.data.developer),
+    },
+  }));
+}
+
+const { game, developer } = Astro.props;
+const { Content } = await render(game);
+---
+
+<BaseLayout title={game.data.title} description={game.data.description}>
+  <article class="panel detail-panel">
+    <a class="back-link" href="/games">← לכל המשחקים</a>
+    {game.data.coverImage && <img class="detail-cover" src={game.data.coverImage} alt={game.data.title} />}
+    <h1 class="detail-title">{game.data.title}</h1>
+    <p class="detail-description">{game.data.description}</p>
+    <div class="detail-meta">
+      {game.data.genres.map((genre) => (
+        <a class="genre-badge" href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a>
+      ))}
+      {game.data.status === 'upcoming' && <span class="genre-badge">בקרוב</span>}
+      {developer && <a class="genre-badge" href={`/developers/${developer.id}`}>{developer.data.name}</a>}
+    </div>
+    {game.data.website && (
+      <p><a class="button button-orange" href={game.data.website} target="_blank" rel="noreferrer">לאתר המשחק</a></p>
+    )}
+    <div class="detail-copy"><Content /></div>
+  </article>
+</BaseLayout>

@@ -46,3 +46,47 @@ collections:
       - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown" }
+  - name: "games"
+    label: "Games"
+    label_singular: "Game"
+    folder: "src/content/games"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Cover Image", name: "coverImage", widget: "image", required: false }
+      - { label: "Genres", name: "genres", widget: "list", default: [] }
+      - {
+          label: "Developer",
+          name: "developer",
+          widget: "relation",
+          collection: "developers",
+          value_field: "{{slug}}",
+          search_fields: ["name"],
+          required: false,
+        }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - {
+          label: "Status",
+          name: "status",
+          widget: "select",
+          options: ["released", "upcoming"],
+          default: "released",
+        }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+  - name: "developers"
+    label: "Developers"
+    label_singular: "Developer"
+    folder: "src/content/developers"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Bio", name: "bio", widget: "text" }
+      - { label: "Logo", name: "logo", widget: "image", required: false }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "About", name: "body", widget: "markdown", required: false }

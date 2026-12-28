@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const games = await getCollection(
+  'games',
+  ({ data }) => !data.draft && data.status === 'upcoming'
+);
+---
+
+<BaseLayout title="משחקים שבדרך" description="הצצה למשחקים ישראליים שנמצאים בפיתוח.">
+  <a class="back-link" href="/games">← לכל המשחקים</a>
+  <header class="listing-header">
+    <h1>משחקים שבדרך</h1>
+    <p>משחקים ישראליים שנמצאים בפיתוח ויגיעו בקרוב.</p>
+  </header>
+  <section class="listing-grid" aria-label="משחקים שבדרך">
+    {games.map((game, index) => (
+      <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
+        {game.data.coverImage ? (
+          <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
+        ) : (
+          <div class="game-cover game-cover-art" aria-hidden="true">
+            <span>{game.data.title.slice(0, 1)}</span>
+          </div>
+        )}
+        <div class="game-card-caption"><h2>{game.data.title}</h2></div>
+      </a>
+    ))}
+    {games.length === 0 && (
+      <div class="panel empty-state"><p>אין כרגע משחקים שמסומנים כ״בקרוב״.</p></div>
+    )}
+  </section>
+</BaseLayout>

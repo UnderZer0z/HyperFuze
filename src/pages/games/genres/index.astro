@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const games = await getCollection('games', ({ data }) => !data.draft);
+const genres = [...new Set(games.flatMap((game) => game.data.genres))].sort((a, b) =>
+  a.localeCompare(b)
+);
+---
+
+<BaseLayout title="ז׳אנרים" description="גלו משחקים ישראליים לפי ז׳אנר.">
+  <header class="listing-header">
+    <h1>ז׳אנרים</h1>
+    <p>בחרו ז׳אנר כדי לגלות משחקים שמתאימים לכם.</p>
+  </header>
+  {genres.length > 0 ? (
+    <ul class="genre-list">
+      {genres.map((genre) => (
+        <li><a href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a></li>
+      ))}
+    </ul>
+  ) : (
+    <div class="panel empty-state"><p>הז׳אנרים יופיעו כאן כשיתווספו משחקים.</p></div>
+  )}
+</BaseLayout>

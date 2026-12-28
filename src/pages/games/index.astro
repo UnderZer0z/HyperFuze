@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const games = (await getCollection('games', ({ data }) => !data.draft)).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const genres = [...new Set(games.flatMap((game) => game.data.genres))].sort((a, b) =>
+  a.localeCompare(b)
+);
+---
+
+<BaseLayout title="משחקים ישראליים" description="גלו משחקים ישראליים עצמאיים ואת היוצרים שמאחוריהם.">
+  <header class="listing-header">
+    <h1>משחקים ישראליים</h1>
+    <p>משחקים עצמאיים שנוצרו כאן — גלו את המשחק הבא שלכם.</p>
+  </header>
+  {genres.length > 0 && (
+    <nav class="genre-list" aria-label="סינון לפי ז׳אנר">
+      {genres.map((genre) => <a href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a>)}
+      <a href="/games/genres">כל הז׳אנרים</a>
+    </nav>
+  )}
+  <section class="listing-grid" aria-label="כל המשחקים">
+    {games.map((game, index) => (
+      <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
+        {game.data.coverImage ? (
+          <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
+        ) : (
+          <div class="game-cover game-cover-art" aria-hidden="true">
+            <span>{game.data.title.slice(0, 1)}</span>
+          </div>
+        )}
+        <div class="game-card-caption">
+          <h2>{game.data.title}</h2>
+          {game.data.genres[0] && <span>{game.data.genres[0]}</span>}
+        </div>
+      </a>
+    ))}
+    {games.length === 0 && (
+      <div class="panel empty-state">
+        <p>עדיין אין משחקים שפורסמו.</p>
+        <a class="button button-dark" href="/admin/">הוספת משחק</a>
+      </div>
+    )}
+  </section>
+</BaseLayout>
