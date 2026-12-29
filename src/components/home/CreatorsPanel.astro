@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionCard from '../ui/SectionCard.astro';
+import Icon from '../icons/Icon.astro';
+
+interface Props {
+  creators: CollectionEntry<'creators'>[];
+}
+
+const { creators } = Astro.props;
+
+const platformStyle: Record<string, { label: string; badge: string; avatar: string }> = {
+  youtube: {
+    label: 'YouTube',
+    badge: 'bg-red-50 text-red-700 ring-red-200/70',
+    avatar: 'from-red-500 to-rose-600',
+  },
+  twitch: {
+    label: 'Twitch',
+    badge: 'bg-purple-50 text-purple-700 ring-purple-200/70',
+    avatar: 'from-purple-500 to-violet-700',
+  },
+  tiktok: {
+    label: 'TikTok',
+    badge: 'bg-neutral-100 text-neutral-800 ring-neutral-300/70',
+    avatar: 'from-neutral-800 to-neutral-950',
+  },
+  instagram: {
+    label: 'Instagram',
+    badge: 'bg-pink-50 text-pink-700 ring-pink-200/70',
+    avatar: 'from-pink-500 to-orange-500',
+  },
+};
+---
+
+<SectionCard
+  id="creators"
+  title="משפיעני גיימינג ישראלים"
+  icon="dpad"
+  moreHref="/creators"
+  moreLabel="לכל המשפיענים"
+  class="h-full"
+>
+  {creators.length > 0 ? (
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {creators.slice(0, 4).map((creator) => {
+        const style = platformStyle[creator.data.platform] ?? platformStyle.youtube;
+        const href = creator.data.url || '/creators';
+        const isExternal = href.startsWith('http');
+        return (
+          <a
+            href={href}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            class="group flex items-center gap-3.5 rounded-xl border border-neutral-100 bg-neutral-50/70 p-3 transition-all duration-150 hover:border-brand/40 hover:bg-orange-50/50"
+          >
+            {creator.data.avatar ? (
+              <img
+                src={creator.data.avatar}
+                alt={creator.data.name}
+                loading="lazy"
+                class="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white shadow-xs"
+              />
+            ) : (
+              <span
+                class:list={[
+                  'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-base font-black text-white shadow-xs ring-2 ring-white transition-transform duration-150 group-hover:scale-105',
+                  style.avatar,
+                ]}
+              >
+                {creator.data.name.slice(0, 1)}
+              </span>
+            )}
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="truncate text-sm font-extrabold text-neutral-900 group-hover:text-brand">
+                  {creator.data.name}
+                </h3>
+                <span
+                  class:list={[
+                    'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ring-1',
+                    style.badge,
+                  ]}
+                >
+                  <Icon name="play" class="h-2.5 w-2.5" />
+                  {style.label}
+                </span>
+              </div>
+              <p class="mt-0.5 line-clamp-2 text-xs leading-relaxed text-neutral-500">
+                {creator.data.bio}
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  ) : (
+    <p class="py-6 text-center text-sm text-neutral-500">משפיעני גיימינג ישראלים יופיעו כאן בקרוב.</p>
+  )}
+</SectionCard>

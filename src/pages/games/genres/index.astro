@@ -1,25 +1,47 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
 
 const games = await getCollection('games', ({ data }) => !data.draft);
-const genres = [...new Set(games.flatMap((game) => game.data.genres))].sort((a, b) =>
-  a.localeCompare(b)
-);
+const genreCounts = games.reduce<Record<string, number>>((acc, game) => {
+  for (const genre of game.data.genres) {
+    acc[genre] = (acc[genre] ?? 0) + 1;
+  }
+  return acc;
+}, {});
+
+const genres = Object.entries(genreCounts).sort(([a], [b]) => a.localeCompare(b));
 ---
 
 <BaseLayout title="ז׳אנרים" description="גלו משחקים ישראליים לפי ז׳אנר.">
-  <header class="listing-header">
-    <h1>ז׳אנרים</h1>
-    <p>בחרו ז׳אנר כדי לגלות משחקים שמתאימים לכם.</p>
-  </header>
+  <PageHeader
+    title="ז׳אנרים"
+    description="בחרו ז׳אנר כדי לגלות משחקים ישראליים שמתאימים בדיוק לסגנון שלכם."
+    icon="dpad"
+    backHref="/games"
+    backLabel="לכל המשחקים"
+  />
+
   {genres.length > 0 ? (
-    <ul class="genre-list">
-      {genres.map((genre) => (
-        <li><a href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a></li>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+      {genres.map(([genre, count]) => (
+        <li>
+          <a
+            href={`/games/genres/${encodeURIComponent(genre)}`}
+            class="flex items-center justify-between rounded-xl border border-neutral-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-md"
+          >
+            <span class="font-extrabold text-neutral-900">{genre}</span>
+            <span class="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-800">
+              {count}
+            </span>
+          </a>
+        </li>
       ))}
     </ul>
   ) : (
-    <div class="panel empty-state"><p>הז׳אנרים יופיעו כאן כשיתווספו משחקים.</p></div>
+    <div class="rounded-xl border border-neutral-200 bg-white p-10 text-center">
+      <p class="text-sm text-neutral-500">הז׳אנרים יופיעו כאן כשיתווספו משחקים.</p>
+    </div>
   )}
 </BaseLayout>

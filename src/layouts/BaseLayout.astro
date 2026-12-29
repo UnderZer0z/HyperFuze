@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
 
 interface Props {
   title?: string;
@@ -7,11 +9,11 @@ interface Props {
 }
 
 const {
-  title = 'הייפרפיוז',
-  description = 'הייפרפיוז — הבית של הגיימינג הישראלי.',
+  title = 'הייפר-פיוז',
+  description = 'הייפר-פיוז — בית הגיימינג הישראלי. יוצרים, משחקים ומחברים כחול-לבן.',
 } = Astro.props;
 
-const pageTitle = title === 'הייפרפיוז' ? title : `${title} | הייפרפיוז`;
+const pageTitle = title === 'הייפר-פיוז' ? title : `${title} | הייפר-פיוז`;
 ---
 
 <!doctype html>
@@ -20,37 +22,25 @@ const pageTitle = title === 'הייפרפיוז' ? title : `${title} | הייפ�
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>"
     />
     <title>{pageTitle}</title>
   </head>
-  <body>
-    <header class="site-header">
-      <a href="/" class="brand" aria-label="הייפרפיוז - עמוד הבית">
-        <img src="/image/hyperfuze-logo.svg" alt="HyperFuze" width="128" height="32" />
-      </a>
-      <nav class="site-nav" aria-label="ניווט ראשי">
-        <a href="/games">משחקים <span aria-hidden="true">✣</span></a>
-        <a href="/#community">קהילות</a>
-        <a href="/developers">מפתחים <span aria-hidden="true">⌁</span></a>
-        <a href="/games/upcoming">אינדי דרושים <span aria-hidden="true">♙</span></a>
-        <a href="/#community">אירועים <span aria-hidden="true">♧</span></a>
-      </nav>
-      <a class="header-action" href="/admin/" aria-label="ניהול האתר"></a>
-    </header>
+  <body class="flex min-h-screen flex-col bg-white text-neutral-900">
+    <SiteHeader />
 
-    <main>
+    <main class="mx-auto w-[min(1180px,calc(100%-24px))] flex-1 pb-12 pt-4 md:w-[min(1180px,calc(100%-40px))] md:pt-5">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <a href="/" class="footer-brand">
-        <img src="/image/hyperfuze-logo.svg" alt="HyperFuze" width="128" height="32" />
-      </a>
-      <p>© {new Date().getFullYear()} הייפרפיוז · הבית של הגיימינג הישראלי</p>
-      <a href="/admin/">ניהול תוכן</a>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

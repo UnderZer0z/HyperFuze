@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/icons/Icon.astro';
 
 export async function getStaticPaths() {
   const games = await getCollection('games', ({ data }) => !data.draft);
@@ -16,24 +17,79 @@ export async function getStaticPaths() {
 
 const { game, developer } = Astro.props;
 const { Content } = await render(game);
+
+const statusLabels: Record<string, { label: string; style: string }> = {
+  'in-development': { label: 'בפיתוח', style: 'bg-amber-100 text-amber-900' },
+  upcoming: { label: 'יצא בקרוב', style: 'bg-sky-100 text-sky-900' },
+  released: { label: 'שוחרר', style: 'bg-emerald-100 text-emerald-900' },
+};
+
+const statusInfo = statusLabels[game.data.status] ?? statusLabels.released;
 ---
 
 <BaseLayout title={game.data.title} description={game.data.description}>
-  <article class="panel detail-panel">
-    <a class="back-link" href="/games">← לכל המשחקים</a>
-    {game.data.coverImage && <img class="detail-cover" src={game.data.coverImage} alt={game.data.title} />}
-    <h1 class="detail-title">{game.data.title}</h1>
-    <p class="detail-description">{game.data.description}</p>
-    <div class="detail-meta">
-      {game.data.genres.map((genre) => (
-        <a class="genre-badge" href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a>
-      ))}
-      {game.data.status === 'upcoming' && <span class="genre-badge">בקרוב</span>}
-      {developer && <a class="genre-badge" href={`/developers/${developer.id}`}>{developer.data.name}</a>}
-    </div>
-    {game.data.website && (
-      <p><a class="button button-orange" href={game.data.website} target="_blank" rel="noreferrer">לאתר המשחק</a></p>
+  <article class="mx-auto max-w-3xl rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-8">
+    <a
+      href="/games"
+      class="mb-5 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 transition-colors hover:text-brand"
+    >
+      <Icon name="arrow-left" class="h-3.5 w-3.5 rotate-180" />
+      <span>לכל המשחקים</span>
+    </a>
+
+    {game.data.coverImage && (
+      <div class="mb-6 overflow-hidden rounded-xl bg-neutral-900">
+        <img
+          src={game.data.coverImage}
+          alt={game.data.title}
+          class="mx-auto max-h-[420px] w-full object-cover"
+        />
+      </div>
     )}
-    <div class="detail-copy"><Content /></div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class:list={['rounded-full px-3 py-1 text-xs font-bold', statusInfo.style]}>
+        {statusInfo.label}
+      </span>
+      {game.data.genres.map((genre) => (
+        <a
+          href={`/games/genres/${encodeURIComponent(genre)}`}
+          class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-800 transition hover:bg-brand hover:text-white"
+        >
+          {genre}
+        </a>
+      ))}
+      {developer && (
+        <a
+          href={`/developers/${developer.id}`}
+          class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-bold text-neutral-800 transition hover:bg-neutral-200"
+        >
+          {developer.data.name}
+        </a>
+      )}
+    </div>
+
+    <h1 class="mt-4 text-3xl font-black tracking-tight text-neutral-900 sm:text-4xl">
+      {game.data.title}
+    </h1>
+    <p class="mt-2 text-base leading-relaxed text-neutral-600">{game.data.description}</p>
+
+    {game.data.website && (
+      <div class="mt-5">
+        <a
+          href={game.data.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark"
+        >
+          <span>לאתר המשחק</span>
+          <Icon name="external" class="h-4 w-4" />
+        </a>
+      </div>
+    )}
+
+    <div class="prose prose-neutral mt-7 max-w-none border-t border-neutral-100 pt-6 prose-a:text-brand">
+      <Content />
+    </div>
   </article>
 </BaseLayout>

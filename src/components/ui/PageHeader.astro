@@ -1,0 +1,51 @@
+---
+import Icon, { type IconName } from '../icons/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  icon?: IconName;
+  backHref?: string;
+  backLabel?: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+
+const {
+  title,
+  description,
+  icon,
+  backHref,
+  backLabel,
+  actionHref,
+  actionLabel,
+} = Astro.props;
+---
+
+<header class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div>
+    {backHref && backLabel && (
+      <a
+        href={backHref}
+        class="mb-2 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 transition-colors hover:text-brand"
+      >
+        <Icon name="arrow-left" class="h-3.5 w-3.5 rotate-180" />
+        <span>{backLabel}</span>
+      </a>
+    )}
+    <h1 class="flex items-center gap-2.5 text-2xl font-black tracking-tight text-neutral-900 sm:text-3xl">
+      {icon && <Icon name={icon} class="h-7 w-7 text-brand" />}
+      <span>{title}</span>
+    </h1>
+    <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-neutral-600">{description}</p>
+  </div>
+
+  {actionHref && actionLabel && (
+    <a
+      href={actionHref}
+      class="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#161616] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand"
+    >
+      {actionLabel}
+    </a>
+  )}
+</header>

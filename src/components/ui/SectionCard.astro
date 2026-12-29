@@ -1,0 +1,55 @@
+---
+import Icon, { type IconName } from '../icons/Icon.astro';
+
+interface Props {
+  title: string;
+  icon?: IconName;
+  moreHref?: string;
+  moreLabel?: string;
+  id?: string;
+  class?: string;
+  centeredTitle?: boolean;
+}
+
+const {
+  title,
+  icon,
+  moreHref,
+  moreLabel = 'לכל הרשימה',
+  id,
+  class: className = '',
+  centeredTitle = false,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'min-w-0 rounded-xl border border-neutral-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-5',
+    className,
+  ]}
+>
+  <header
+    class:list={[
+      'mb-3.5 flex items-center gap-2',
+      centeredTitle && !moreHref ? 'justify-center' : 'justify-between',
+    ]}
+  >
+    <h2 class="flex items-center gap-2 text-[17px] font-extrabold tracking-tight text-neutral-900">
+      {icon && <Icon name={icon} class="h-5 w-5 shrink-0 text-neutral-900" />}
+      <span>{title}</span>
+    </h2>
+
+    {moreHref && (
+      <a
+        href={moreHref}
+        class="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-neutral-500 transition-colors hover:text-brand"
+      >
+        <span>{moreLabel}</span>
+        <Icon name="arrow-left" class="h-3.5 w-3.5" />
+      </a>
+    )}
+  </header>
+
+  <slot />
+</section>

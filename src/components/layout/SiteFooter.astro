@@ -1,0 +1,35 @@
+---
+const year = new Date().getFullYear();
+
+const footerLinks = [
+  { label: 'משחקים', href: '/games' },
+  { label: 'קהילות', href: '/communities' },
+  { label: 'מפתחים', href: '/developers' },
+  { label: 'אינדי דרושים', href: '/indie-wanted' },
+  { label: 'אירועים', href: '/events' },
+  { label: 'משפיענים', href: '/creators' },
+  { label: 'פוסטים', href: '/posts' },
+];
+---
+
+<footer class="mx-auto mt-10 w-[min(1180px,calc(100%-24px))] border-t border-neutral-200 py-6 text-xs text-neutral-500 md:w-[min(1180px,calc(100%-40px))]">
+  <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <div class="flex items-center gap-3">
+      <a href="/" class="inline-flex items-center rounded-full bg-[#161616] px-3 py-1.5">
+        <img src="/image/hyperfuze-logo.svg" alt="HyperFuze" width="96" height="24" class="h-5 w-auto" />
+      </a>
+      <span>© {year} הייפר-פיוז · בית הגיימינג הישראלי</span>
+    </div>
+
+    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-medium" aria-label="קישורי תחתית">
+      {footerLinks.map((link) => (
+        <a href={link.href} class="transition-colors hover:text-brand">
+          {link.label}
+        </a>
+      ))}
+      <a href="/admin/" class="font-bold text-neutral-700 transition-colors hover:text-brand">
+        ניהול תוכן
+      </a>
+    </nav>
+  </div>
+</footer>

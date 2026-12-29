@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="45%" stop-color="#818cf8"/>
+      <stop offset="78%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#sky)"/>
+  <!-- Pixel clouds -->
+  <rect x="20" y="140" width="90" height="24" rx="4" fill="#ffffff" opacity="0.85"/>
+  <rect x="38" y="124" width="54" height="20" rx="4" fill="#ffffff" opacity="0.85"/>
+  <rect x="195" y="160" width="95" height="24" rx="4" fill="#ffffff" opacity="0.8"/>
+  <rect x="215" y="142" width="56" height="22" rx="4" fill="#ffffff" opacity="0.8"/>
+  <!-- Sun -->
+  <circle cx="220" cy="215" r="38" fill="#fef08a" opacity="0.9"/>
+  <!-- Grass hills -->
+  <path d="M0 320 Q80 295 160 315 T300 310 V400 H0 Z" fill="#15803d"/>
+  <path d="M0 345 Q120 325 300 340 V400 H0 Z" fill="#166534"/>
+  <!-- Wooden cabin -->
+  <rect x="64" y="254" width="172" height="92" fill="#92400e" stroke="#451a03" stroke-width="4"/>
+  <rect x="74" y="272" width="152" height="10" fill="#78350f"/>
+  <rect x="74" y="294" width="152" height="10" fill="#78350f"/>
+  <rect x="74" y="316" width="152" height="10" fill="#78350f"/>
+  <!-- Roof -->
+  <polygon points="40,260 150,186 260,260" fill="#b45309" stroke="#451a03" stroke-width="5"/>
+  <polygon points="56,256 150,196 244,256" fill="#d97706"/>
+  <!-- Chimney -->
+  <rect x="196" y="196" width="24" height="36" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+  <!-- Glowing windows & door -->
+  <rect x="86" y="278" width="38" height="36" fill="#fef08a" stroke="#451a03" stroke-width="4"/>
+  <line x1="105" y1="278" x2="105" y2="314" stroke="#451a03" stroke-width="3"/>
+  <line x1="86" y1="296" x2="124" y2="296" stroke="#451a03" stroke-width="3"/>
+  <rect x="176" y="278" width="38" height="36" fill="#fef08a" stroke="#451a03" stroke-width="4"/>
+  <rect x="134" y="286" width="32" height="60" fill="#713f12" stroke="#451a03" stroke-width="4"/>
+  <!-- Title -->
+  <text x="150" y="92" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="48" font-weight="900" fill="#ffffff" stroke="#312e81" stroke-width="8" paint-order="stroke" letter-spacing="1">SUNCRAFT</text>
+</svg>

@@ -1,34 +1,32 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import GameCard from '../../components/games/GameCard.astro';
 
-const games = await getCollection(
-  'games',
-  ({ data }) => !data.draft && data.status === 'upcoming'
-);
+const games = (
+  await getCollection('games', ({ data }) => !data.draft && data.status === 'upcoming')
+).sort((a, b) => (a.data.releaseDate?.valueOf() ?? 0) - (b.data.releaseDate?.valueOf() ?? 0));
 ---
 
-<BaseLayout title="משחקים שבדרך" description="הצצה למשחקים ישראליים שנמצאים בפיתוח.">
-  <a class="back-link" href="/games">← לכל המשחקים</a>
-  <header class="listing-header">
-    <h1>משחקים שבדרך</h1>
-    <p>משחקים ישראליים שנמצאים בפיתוח ויגיעו בקרוב.</p>
-  </header>
-  <section class="listing-grid" aria-label="משחקים שבדרך">
-    {games.map((game, index) => (
-      <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
-        {game.data.coverImage ? (
-          <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
-        ) : (
-          <div class="game-cover game-cover-art" aria-hidden="true">
-            <span>{game.data.title.slice(0, 1)}</span>
-          </div>
-        )}
-        <div class="game-card-caption"><h2>{game.data.title}</h2></div>
-      </a>
-    ))}
-    {games.length === 0 && (
-      <div class="panel empty-state"><p>אין כרגע משחקים שמסומנים כ״בקרוב״.</p></div>
-    )}
-  </section>
+<BaseLayout title="משחקים שיצאו בקרוב" description="הצצה למשחקים ישראליים שעומדים לצאת בקרוב.">
+  <PageHeader
+    title="משחקים ישראלים שיצאו בקרוב"
+    description="משחקים ישראליים שנמצאים לקראת השקה ומגיעים ממש בקרוב."
+    icon="dpad"
+    backHref="/games"
+    backLabel="לכל המשחקים"
+  />
+
+  {games.length > 0 ? (
+    <section class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" aria-label="משחקים שיצאו בקרוב">
+      {games.map((game, index) => (
+        <GameCard game={game} index={index} showGenre />
+      ))}
+    </section>
+  ) : (
+    <div class="rounded-xl border border-neutral-200 bg-white p-10 text-center">
+      <p class="text-sm text-neutral-500">אין כרגע משחקים שמסומנים כ״יצא בקרוב״.</p>
+    </div>
+  )}
 </BaseLayout>

@@ -1,151 +1,58 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import GamesShowcase from '../components/home/GamesShowcase.astro';
+import CommunitiesPanel from '../components/home/CommunitiesPanel.astro';
+import EventsPanel from '../components/home/EventsPanel.astro';
+import CreatorsPanel from '../components/home/CreatorsPanel.astro';
 
-const games = (await getCollection('games', ({ data }) => !data.draft)).sort(
+const allGames = await getCollection('games', ({ data }) => !data.draft);
+
+const inDevelopmentGames = allGames
+  .filter((g) => g.data.status === 'in-development')
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+
+const upcomingGames = allGames
+  .filter((g) => g.data.status === 'upcoming')
+  .sort((a, b) => (a.data.releaseDate?.valueOf() ?? 0) - (b.data.releaseDate?.valueOf() ?? 0));
+
+const recentGames = allGames
+  .filter((g) => g.data.status === 'released')
+  .sort((a, b) => (b.data.releaseDate?.valueOf() ?? 0) - (a.data.releaseDate?.valueOf() ?? 0));
+
+const communities = (await getCollection('communities', ({ data }) => !data.draft)).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured)
 );
-const developers = (await getCollection('developers', ({ data }) => !data.draft)).slice(0, 5);
-const genres = [...new Set(games.flatMap((game) => game.data.genres))].slice(0, 8);
+
+const events = (await getCollection('events', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
+);
+
+const creators = (await getCollection('creators', ({ data }) => !data.draft)).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+);
 ---
 
 <BaseLayout
-  title="הייפרפיוז — הבית של הגיימינג הישראלי"
-  description="מגלים משחקים ישראליים, קהילות גיימינג ויוצרים מקומיים."
+  title="הייפר-פיוז — בית הגיימינג הישראלי"
+  description="הייפר-פיוז — בית הגיימינג הישראלי. משחקים ישראלים בפיתוח, קהילות גיימינג, אירועים, מפתחים ומשפיענים כחול-לבן."
 >
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr-only">הבית של הגיימינג הישראלי</h1>
-    <img
-      class="hero-art"
-      src="/images/HERO.svg"
-      alt="הייפרפיוז — בית הגיימינג הישראלי"
-      fetchpriority="high"
+  <HeroSection />
+
+  <!-- Top Bento Grid (RTL): Right ~72% Games Showcase | Left ~28% Gaming Communities -->
+  <div class="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,2.55fr)_minmax(260px,1fr)]">
+    <GamesShowcase
+      inDevelopment={inDevelopmentGames.length > 0 ? inDevelopmentGames : allGames}
+      upcoming={upcomingGames}
+      recent={recentGames}
     />
-  </section>
-
-  <div class="home-grid">
-    <aside class="panel genre-panel">
-      <div class="section-heading">
-        <h2>מגלים לפי ז׳אנר</h2>
-        <span aria-hidden="true">✣</span>
-      </div>
-      {genres.length > 0 ? (
-        <ul class="genre-list">
-          {genres.map((genre) => (
-            <li><a href={`/games/genres/${encodeURIComponent(genre)}`}>{genre}</a></li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty-note">ז׳אנרים למשחקים יופיעו כאן.</p>
-      )}
-      <a class="text-link" href="/games/genres">לכל הז׳אנרים ←</a>
-    </aside>
-
-    <div class="home-main">
-      <section class="panel games-panel">
-        <div class="section-heading">
-          <h2>משחקים ישראליים בפיתוח</h2>
-          <a class="text-link" href="/games">לכל המשחקים ←</a>
-        </div>
-        {games.length > 0 ? (
-          <div class="game-grid">
-            {games.slice(0, 4).map((game, index) => (
-              <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
-                {game.data.coverImage ? (
-                  <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
-                ) : (
-                  <div class="game-cover game-cover-art" aria-hidden="true">
-                    <span>{game.data.title.slice(0, 1)}</span>
-                  </div>
-                )}
-                <div class="game-card-caption">
-                  <h3>{game.data.title}</h3>
-                  {game.data.genres[0] && <span>{game.data.genres[0]}</span>}
-                </div>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div class="empty-state">
-            <p>המשחק הבא שיגיע למסך שלך מתחיל כאן.</p>
-            <a class="button button-dark" href="/admin/">הוספת משחק ראשון</a>
-          </div>
-        )}
-      </section>
-
-      <div class="feature-row">
-        <section class="panel small-games-panel">
-          <div class="section-heading">
-            <h2>משחקים ישראליים חדשים</h2>
-            <a class="text-link" href="/games/upcoming">בקרוב</a>
-          </div>
-          <div class="mini-game-row">
-            {games.filter((game) => game.data.status === 'upcoming').slice(0, 3).map((game) => (
-              <a class="mini-game" href={`/games/${game.id}`}>
-                {game.data.coverImage && <img src={game.data.coverImage} alt="" loading="lazy" />}
-                <span>{game.data.title}</span>
-              </a>
-            ))}
-            {games.filter((game) => game.data.status === 'upcoming').length === 0 && (
-              <p class="empty-note">משחקים שבדרך יופיעו כאן.</p>
-            )}
-          </div>
-        </section>
-        <section class="panel small-games-panel">
-          <div class="section-heading">
-            <h2>קהילת המפתחים</h2>
-            <a class="text-link" href="/developers">לכל המפתחים ←</a>
-          </div>
-          <div class="mini-game-row developer-mini-row">
-            {developers.length > 0 ? developers.slice(0, 3).map((developer) => (
-              <a class="developer-chip" href={`/developers/${developer.id}`}>
-                {developer.data.logo ? (
-                  <img src={developer.data.logo} alt="" loading="lazy" />
-                ) : (
-                  <span class="developer-avatar" aria-hidden="true">{developer.data.name.slice(0, 1)}</span>
-                )}
-                <span>{developer.data.name}</span>
-              </a>
-            )) : (
-              <p class="empty-note">עוד לא הצטרפו מפתחים. <a href="/admin/">הוסיפו פרופיל</a></p>
-            )}
-          </div>
-        </section>
-      </div>
-    </div>
+    <CommunitiesPanel communities={communities} />
   </div>
 
-  <div class="lower-grid">
-    <section class="panel">
-      <div class="section-heading">
-        <h2>מפתחים ישראלים</h2>
-        <a class="text-link" href="/developers">לכל המפתחים ←</a>
-      </div>
-      {developers.length ? (
-        <div class="developer-list">
-          {developers.map((developer) => (
-            <a class="developer-row" href={`/developers/${developer.id}`}>
-              {developer.data.logo ? (
-                <img src={developer.data.logo} alt="" loading="lazy" />
-              ) : (
-                <span class="developer-avatar" aria-hidden="true">{developer.data.name.slice(0, 1)}</span>
-              )}
-              <span><strong>{developer.data.name}</strong><small>{developer.data.bio}</small></span>
-              <span aria-hidden="true">←</span>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <p class="empty-note">הכירו את היוצרים שמאחורי המשחקים. <a href="/admin/">הוסיפו מפתח או מפתחת</a></p>
-      )}
-    </section>
-    <section id="community" class="panel community-panel">
-      <div class="section-heading">
-        <h2>קהילת הגיימינג</h2>
-        <span aria-hidden="true">♧</span>
-      </div>
-      <p>הכירו משחקים חדשים, פגשו יוצרים ומצאו את הקהילה שלכם.</p>
-      <a class="button button-dark" href="/games">מתחילים לגלות</a>
-    </section>
+  <!-- Lower Bento Grid (RTL): Right ~28% Gaming Events | Left ~72% Israeli Gaming Influencers -->
+  <div class="mt-4 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(260px,1fr)_minmax(0,2.55fr)]">
+    <EventsPanel events={events} />
+    <CreatorsPanel creators={creators} />
   </div>
 </BaseLayout>

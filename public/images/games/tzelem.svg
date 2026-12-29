@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <defs>
+    <radialGradient id="void" cx="50%" cy="52%" r="65%">
+      <stop offset="0%" stop-color="#311b4f"/>
+      <stop offset="55%" stop-color="#180d2b"/>
+      <stop offset="100%" stop-color="#090512"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spiritGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#void)"/>
+  <!-- Floating glowing orbs -->
+  <circle cx="88" cy="264" r="36" fill="url(#orb)"/>
+  <circle cx="88" cy="264" r="10" fill="#fb923c"/>
+  <circle cx="222" cy="226" r="44" fill="url(#orb)"/>
+  <circle cx="222" cy="226" r="13" fill="#fdba74"/>
+  <circle cx="212" cy="144" r="22" fill="url(#orb)"/>
+  <circle cx="212" cy="144" r="6" fill="#fde047"/>
+  <!-- Spirit figure -->
+  <ellipse cx="150" cy="225" rx="56" ry="105" fill="url(#spiritGlow)"/>
+  <circle cx="150" cy="156" r="15" fill="#f8fafc"/>
+  <path d="M134 176 Q150 166 166 176 L174 236 Q160 250 156 305 Q150 322 144 305 Q140 250 126 236 Z" fill="#f8fafc"/>
+  <!-- Eyes -->
+  <circle cx="145" cy="155" r="2.2" fill="#180d2b"/>
+  <circle cx="155" cy="155" r="2.2" fill="#180d2b"/>
+  <!-- Title -->
+  <text x="150" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="900" fill="#f8fafc" letter-spacing="1">Tzelem</text>
+</svg>

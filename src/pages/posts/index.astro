@@ -1,55 +1,58 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
-<BaseLayout title="Posts" description="All posts published on HyperFuze.">
-  <div class="listing-header">
-    <h1>Posts</h1>
-    <p>Articles and updates managed through Decap CMS.</p>
-  </div>
+<BaseLayout title="פוסטים ועדכונים" description="מאמרים, חדשות ועדכונים מהקהילה של הייפר-פיוז.">
+  <PageHeader
+    title="פוסטים ועדכונים"
+    description="מאמרים, חדשות וכתבות מעולם הגיימינג ופיתוח המשחקים הישראלי."
+    actionHref="/admin/"
+    actionLabel="כתיבת פוסט"
+  />
 
-  {
-    posts.length === 0 ? (
-      <p class="text-zinc-400">No published posts yet.</p>
-    ) : (
-      <ul class="space-y-4">
-        {posts.map((post) => (
-          <li class="panel">
-            <a
-              href={`/posts/${post.id}`}
-              class="group block rounded-xl border border-zinc-800 bg-surface-elevated p-6 hover:border-brand/60 transition-colors"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-xl font-semibold text-neutral-900 group-hover:text-brand transition-colors">
-                  {post.data.title}
-                </h2>
-                <time datetime={post.data.pubDate.toISOString()} class="text-xs text-zinc-400">
-                  {post.data.pubDate.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </time>
+  {posts.length === 0 ? (
+    <div class="rounded-xl border border-neutral-200 bg-white p-10 text-center">
+      <p class="text-sm text-neutral-500">עדיין לא פורסמו פוסטים.</p>
+    </div>
+  ) : (
+    <ul class="space-y-4">
+      {posts.map((post) => (
+        <li>
+          <a
+            href={`/posts/${post.id}`}
+            class="group block rounded-xl border border-neutral-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.05)] transition-all hover:border-brand/50 hover:shadow-md"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl font-extrabold text-neutral-900 transition-colors group-hover:text-brand">
+                {post.data.title}
+              </h2>
+              <time datetime={post.data.pubDate.toISOString()} class="text-xs font-medium text-neutral-500">
+                {post.data.pubDate.toLocaleDateString('he-IL', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </time>
+            </div>
+            <p class="mt-2 text-sm text-neutral-600">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-2">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-800">
+                    #{tag}
+                  </span>
+                ))}
               </div>
-              <p class="mt-2 text-sm text-zinc-400">{post.data.description}</p>
-              {post.data.tags.length > 0 && (
-                <div class="mt-4 flex flex-wrap gap-2">
-                  {post.data.tags.map((tag) => (
-                    <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
 </BaseLayout>

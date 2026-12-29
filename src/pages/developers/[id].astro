@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCard from '../../components/games/GameCard.astro';
+import Icon from '../../components/icons/Icon.astro';
 
 export async function getStaticPaths() {
   const developers = await getCollection('developers', ({ data }) => !data.draft);
@@ -19,35 +21,66 @@ const { Content } = await render(developer);
 ---
 
 <BaseLayout title={developer.data.name} description={developer.data.bio}>
-  <article class="panel detail-panel">
-    <a class="back-link" href="/developers">← לכל המפתחים</a>
-    {developer.data.logo ? (
-      <img class="developer-avatar" src={developer.data.logo} alt="" />
-    ) : (
-      <span class="developer-avatar" aria-hidden="true">{developer.data.name.slice(0, 1)}</span>
-    )}
-    <h1 class="detail-title">{developer.data.name}</h1>
-    <p class="detail-description">{developer.data.bio}</p>
-    {developer.data.website && (
-      <p><a class="button button-orange" href={developer.data.website} target="_blank" rel="noreferrer">לאתר המפתח</a></p>
-    )}
-    <div class="detail-copy"><Content /></div>
-    <h2>המשחקים של {developer.data.name}</h2>
-    {games.length > 0 ? (
-      <div class="related-games">
-        {games.map((game, index) => (
-          <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
-            {game.data.coverImage ? (
-              <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
-            ) : (
-              <div class="game-cover game-cover-art" aria-hidden="true"><span>{game.data.title.slice(0, 1)}</span></div>
-            )}
-            <div class="game-card-caption"><h3>{game.data.title}</h3></div>
-          </a>
-        ))}
+  <article class="mx-auto max-w-3xl rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] sm:p-8">
+    <a
+      href="/developers"
+      class="mb-5 inline-flex items-center gap-1.5 text-xs font-bold text-neutral-500 transition-colors hover:text-brand"
+    >
+      <Icon name="arrow-left" class="h-3.5 w-3.5 rotate-180" />
+      <span>לכל המפתחים</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      {developer.data.logo ? (
+        <img
+          src={developer.data.logo}
+          alt={developer.data.name}
+          class="h-16 w-16 rounded-full object-cover ring-2 ring-neutral-100"
+        />
+      ) : (
+        <span
+          class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-orange-100 text-2xl font-black text-orange-800"
+          aria-hidden="true"
+        >
+          {developer.data.name.slice(0, 1)}
+        </span>
+      )}
+
+      <div>
+        <h1 class="text-2xl font-black text-neutral-900 sm:text-3xl">{developer.data.name}</h1>
+        <p class="mt-1 text-sm text-neutral-600">{developer.data.bio}</p>
       </div>
-    ) : (
-      <p class="empty-note">עדיין לא קושרו משחקים לפרופיל הזה.</p>
+    </div>
+
+    {developer.data.website && (
+      <div class="mt-5">
+        <a
+          href={developer.data.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-dark"
+        >
+          <span>לאתר המפתח</span>
+          <Icon name="external" class="h-3.5 w-3.5" />
+        </a>
+      </div>
     )}
+
+    <div class="prose prose-neutral mt-6 max-w-none border-t border-neutral-100 pt-5 prose-a:text-brand">
+      <Content />
+    </div>
+
+    <section class="mt-8 border-t border-neutral-100 pt-6">
+      <h2 class="mb-4 text-lg font-extrabold text-neutral-900">המשחקים של {developer.data.name}</h2>
+      {games.length > 0 ? (
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {games.map((game, index) => (
+            <GameCard game={game} index={index} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-sm text-neutral-500">עדיין לא קושרו משחקים לפרופיל הזה.</p>
+      )}
+    </section>
   </article>
 </BaseLayout>

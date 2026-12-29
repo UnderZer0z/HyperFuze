@@ -16,9 +16,167 @@ media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
 collections:
+  - name: "games"
+    label: "משחקים (Games)"
+    label_singular: "משחק"
+    folder: "src/content/games"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Cover Image", name: "coverImage", widget: "image", required: false }
+      - { label: "Genres", name: "genres", widget: "list", default: [] }
+      - {
+          label: "Developer",
+          name: "developer",
+          widget: "relation",
+          collection: "developers",
+          value_field: "{{slug}}",
+          search_fields: ["name"],
+          required: false,
+        }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - {
+          label: "Status",
+          name: "status",
+          widget: "select",
+          options:
+            - { label: "בפיתוח (In Development)", value: "in-development" }
+            - { label: "יצא בקרוב (Upcoming)", value: "upcoming" }
+            - { label: "שוחרר (Released)", value: "released" }
+          default: "in-development",
+        }
+      - {
+          label: "Release Date",
+          name: "releaseDate",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          format: "YYYY-MM-DD",
+          required: false,
+        }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+
+  - name: "communities"
+    label: "קהילות גיימינג (Communities)"
+    label_singular: "קהילה"
+    folder: "src/content/communities"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - {
+          label: "Platform",
+          name: "platform",
+          widget: "select",
+          options: ["discord", "facebook", "whatsapp", "reddit", "other"],
+          default: "discord",
+        }
+      - { label: "Members", name: "members", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "גיימינג" }
+      - { label: "Invite URL", name: "inviteUrl", widget: "string", required: false }
+      - { label: "Accent Color", name: "accentColor", widget: "string", default: "#5865F2" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: true }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+
+  - name: "events"
+    label: "אירועי גיימינג (Events)"
+    label_singular: "אירוע"
+    folder: "src/content/events"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - {
+          label: "Date",
+          name: "date",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          format: "YYYY-MM-DD",
+        }
+      - { label: "Location", name: "location", widget: "string", default: "אונליין" }
+      - {
+          label: "Type",
+          name: "type",
+          widget: "select",
+          options:
+            - { label: "אונליין", value: "online" }
+            - { label: "פיזי", value: "in-person" }
+            - { label: "גיים ג׳אם", value: "game-jam" }
+          default: "online",
+        }
+      - { label: "URL", name: "url", widget: "string", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+
+  - name: "creators"
+    label: "משפיעני גיימינג (Creators)"
+    label_singular: "משפיען"
+    folder: "src/content/creators"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Handle", name: "handle", widget: "string", required: false }
+      - { label: "Bio", name: "bio", widget: "text" }
+      - {
+          label: "Platform",
+          name: "platform",
+          widget: "select",
+          options: ["youtube", "twitch", "tiktok", "instagram"],
+          default: "youtube",
+        }
+      - { label: "Avatar", name: "avatar", widget: "image", required: false }
+      - { label: "Channel URL", name: "url", widget: "string", required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: true }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+
+  - name: "jobs"
+    label: "אינדי דרושים (Indie Wanted)"
+    label_singular: "מודעה"
+    folder: "src/content/jobs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Studio / Project", name: "studio", widget: "string" }
+      - { label: "Role", name: "role", widget: "string", default: "פיתוח" }
+      - { label: "Type", name: "type", widget: "string", default: "שיתוף פעולה" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Contact URL", name: "contactUrl", widget: "string", required: false }
+      - {
+          label: "Publish Date",
+          name: "pubDate",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          format: "YYYY-MM-DD",
+        }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+
+  - name: "developers"
+    label: "מפתחים (Developers)"
+    label_singular: "מפתח"
+    folder: "src/content/developers"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Bio", name: "bio", widget: "text" }
+      - { label: "Logo", name: "logo", widget: "image", required: false }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "About", name: "body", widget: "markdown", required: false }
+
   - name: "posts"
-    label: "Posts"
-    label_singular: "Post"
+    label: "פוסטים (Posts)"
+    label_singular: "פוסט"
     folder: "src/content/posts"
     create: true
     slug: "{{slug}}"
@@ -46,47 +204,3 @@ collections:
       - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown" }
-  - name: "games"
-    label: "Games"
-    label_singular: "Game"
-    folder: "src/content/games"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Cover Image", name: "coverImage", widget: "image", required: false }
-      - { label: "Genres", name: "genres", widget: "list", default: [] }
-      - {
-          label: "Developer",
-          name: "developer",
-          widget: "relation",
-          collection: "developers",
-          value_field: "{{slug}}",
-          search_fields: ["name"],
-          required: false,
-        }
-      - { label: "Website", name: "website", widget: "string", required: false }
-      - {
-          label: "Status",
-          name: "status",
-          widget: "select",
-          options: ["released", "upcoming"],
-          default: "released",
-        }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "Body", name: "body", widget: "markdown", required: false }
-  - name: "developers"
-    label: "Developers"
-    label_singular: "Developer"
-    folder: "src/content/developers"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Name", name: "name", widget: "string" }
-      - { label: "Bio", name: "bio", widget: "text" }
-      - { label: "Logo", name: "logo", widget: "image", required: false }
-      - { label: "Website", name: "website", widget: "string", required: false }
-      - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "About", name: "body", widget: "markdown", required: false }

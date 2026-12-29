@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  game: CollectionEntry<'games'>;
+  index?: number;
+  showGenre?: boolean;
+  aspectClass?: string;
+}
+
+const {
+  game,
+  index = 0,
+  showGenre = false,
+  aspectClass = 'aspect-[3/4]',
+} = Astro.props;
+
+const fallbackGradients = [
+  'from-sky-500 via-cyan-400 to-amber-300',
+  'from-indigo-500 via-sky-400 to-amber-400',
+  'from-purple-900 via-amber-800 to-orange-500',
+  'from-violet-950 via-purple-900 to-orange-500',
+];
+
+const gradient = fallbackGradients[index % fallbackGradients.length];
+---
+
+<a
+  href={`/games/${game.id}`}
+  class:list={[
+    'group relative block overflow-hidden rounded-xl bg-neutral-900 shadow-sm ring-1 ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
+    aspectClass,
+  ]}
+>
+  {game.data.coverImage ? (
+    <img
+      src={game.data.coverImage}
+      alt={game.data.title}
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  ) : (
+    <div
+      class:list={[
+        'absolute inset-0 flex items-center justify-center bg-gradient-to-br transition-transform duration-300 group-hover:scale-105',
+        gradient,
+      ]}
+      aria-hidden="true"
+    >
+      <span class="select-none text-6xl font-black text-white/90 drop-shadow-md">
+        {game.data.title.slice(0, 1)}
+      </span>
+    </div>
+  )}
+
+  <div class="absolute inset-x-0 bottom-0 bg-black/75 px-2.5 py-2.5 text-center backdrop-blur-[2px] transition-colors group-hover:bg-black/85">
+    <h3 class="truncate text-[14px] font-extrabold leading-tight text-white" dir="ltr">
+      {game.data.title}
+    </h3>
+    {showGenre && game.data.genres[0] && (
+      <span class="mt-0.5 block truncate text-[11px] font-medium text-neutral-300">
+        {game.data.genres[0]}
+      </span>
+    )}
+  </div>
+</a>

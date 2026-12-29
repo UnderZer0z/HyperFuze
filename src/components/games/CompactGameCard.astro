@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  game: CollectionEntry<'games'>;
+  index?: number;
+}
+
+const { game, index = 0 } = Astro.props;
+
+const fallbackGradients = [
+  'from-amber-400 via-orange-500 to-rose-600',
+  'from-emerald-500 via-teal-500 to-cyan-700',
+  'from-indigo-500 via-purple-600 to-fuchsia-600',
+  'from-lime-500 via-emerald-600 to-teal-700',
+  'from-sky-500 via-blue-600 to-indigo-700',
+  'from-orange-500 via-amber-500 to-yellow-600',
+];
+
+const gradient = fallbackGradients[index % fallbackGradients.length];
+---
+
+<a
+  href={`/games/${game.id}`}
+  class="group relative block aspect-[1.08/1] overflow-hidden rounded-2xl bg-neutral-900 shadow-sm ring-1 ring-black/5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+>
+  {game.data.coverImage ? (
+    <img
+      src={game.data.coverImage}
+      alt={game.data.title}
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  ) : (
+    <div
+      class:list={[
+        'absolute inset-0 flex items-center justify-center bg-gradient-to-br transition-transform duration-300 group-hover:scale-105',
+        gradient,
+      ]}
+      aria-hidden="true"
+    >
+      <span class="select-none text-3xl font-black text-white/35">
+        {game.data.title.slice(0, 2).toUpperCase()}
+      </span>
+    </div>
+  )}
+
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+
+  <div class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-4 text-center">
+    <span class="block truncate text-[12px] font-extrabold text-white drop-shadow" dir="ltr">
+      {game.data.title}
+    </span>
+  </div>
+</a>

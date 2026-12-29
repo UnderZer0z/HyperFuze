@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import Icon from '../../components/icons/Icon.astro';
+
+const events = (await getCollection('events', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf()
+);
+
+const typeLabels: Record<string, string> = {
+  'game-jam': 'גיים ג׳אם',
+  'in-person': 'מפגש פיזי',
+  online: 'אונליין',
+};
+---
+
+<BaseLayout
+  title="אירועי גיימינג"
+  description="לוח אירועי הגיימינג, גיים ג׳אמים, מפגשי מפתחים וטורנירים בישראל."
+>
+  <PageHeader
+    title="אירועי גיימינג"
+    description="גיים ג׳אמים, מפגשי פלייטסט למפתחים, טורנירים קהילתיים ואירועים חמים בסצנת הגיימינג הישראלית."
+    icon="events"
+    actionHref="/admin/"
+    actionLabel="פרסום אירוע"
+  />
+
+  {events.length > 0 ? (
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {events.map((event) => (
+        <article class="flex flex-col justify-between rounded-xl border border-neutral-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.05)] transition-all hover:border-brand/40 hover:shadow-md">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-800">
+                <Icon name="calendar" class="h-3.5 w-3.5" />
+                {event.data.date.toLocaleDateString('he-IL', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </span>
+              <span class="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-bold text-neutral-700">
+                {typeLabels[event.data.type] ?? event.data.type}
+              </span>
+            </div>
+
+            <h2 class="mt-3 text-lg font-extrabold text-neutral-900">{event.data.title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">{event.data.description}</p>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3 text-xs font-medium text-neutral-500">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="map-pin" class="h-3.5 w-3.5 text-brand" />
+              {event.data.location}
+            </span>
+            {event.data.url && event.data.url.startsWith('http') && (
+              <a
+                href={event.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-extrabold text-neutral-900 hover:text-brand"
+              >
+                <span>לפרטים והרשמה</span>
+                <Icon name="external" class="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <div class="rounded-xl border border-neutral-200 bg-white p-10 text-center">
+      <p class="text-sm text-neutral-500">אין כרגע אירועים קרובים בלוח.</p>
+    </div>
+  )}
+</BaseLayout>

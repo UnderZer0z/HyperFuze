@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
+import GameCard from '../../../components/games/GameCard.astro';
 
 export async function getStaticPaths() {
   const games = await getCollection('games', ({ data }) => !data.draft);
@@ -15,23 +17,17 @@ const { genre, games } = Astro.props;
 ---
 
 <BaseLayout title={`משחקים: ${genre}`} description={`משחקים ישראליים בז׳אנר ${genre}.`}>
-  <a class="back-link" href="/games/genres">← לכל הז׳אנרים</a>
-  <header class="listing-header">
-    <h1>{genre}</h1>
-    <p>משחקים ישראליים בז׳אנר הזה.</p>
-  </header>
-  <section class="listing-grid" aria-label={`משחקים בז׳אנר ${genre}`}>
+  <PageHeader
+    title={genre}
+    description={`משחקים ישראליים בז׳אנר ${genre}.`}
+    icon="dpad"
+    backHref="/games/genres"
+    backLabel="לכל הז׳אנרים"
+  />
+
+  <section class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" aria-label={`משחקים בז׳אנר ${genre}`}>
     {games.map((game, index) => (
-      <a class={`game-card game-card-${index % 4}`} href={`/games/${game.id}`}>
-        {game.data.coverImage ? (
-          <img class="game-cover" src={game.data.coverImage} alt="" loading="lazy" />
-        ) : (
-          <div class="game-cover game-cover-art" aria-hidden="true">
-            <span>{game.data.title.slice(0, 1)}</span>
-          </div>
-        )}
-        <div class="game-card-caption"><h2>{game.data.title}</h2></div>
-      </a>
+      <GameCard game={game} index={index} />
     ))}
   </section>
 </BaseLayout>
